@@ -431,7 +431,7 @@ namespace MPPPS
                     {
                         string mcgcd = r[$"KT{j}MCGCD"].ToString();
                         string mccd = r[$"KT{j}MCCD"].ToString();
-                        if (j == 1 && (mcgcd == "" || mcgcd == ""))
+                        if (j == 1 && (mcgcd == "" || mccd == ""))
                         {
                             MessageBox.Show("設備コードは必ず入力してください．", "調査のお願い", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                             Dgv_CodeSlipMst.Focus();
