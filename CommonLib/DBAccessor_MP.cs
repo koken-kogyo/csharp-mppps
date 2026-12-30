@@ -4380,6 +4380,30 @@ namespace MPPPS
         }
 
 
+        /// <summary>
+        /// 入出庫確認が運用されているか確認の為
+        /// </summary>
+        public void UpdateFrm071入出庫確認処理(string odrno)
+        {
+            MySqlConnection mpCnn = null;
+            try
+            {
+                cmn.Dbm.IsConnectMySqlSchema(ref mpCnn);
+                string sql = $"UPDATE kd8430 set MPTANADT=NOW() WHERE ODRNO='{odrno}'";
+                MySqlCommand myCmd = new MySqlCommand(sql, mpCnn);
+                myCmd.ExecuteNonQuery();
+            }
+            catch
+            {
+                Console.WriteLine("入出庫確認でエラーが発生しました．"); // 異常発生時でも無視して処理は継続
+            }
+            finally
+            {
+                cmn.Dbm.CloseMySqlSchema(mpCnn);
+            }
+        }
+
+
 
 
 

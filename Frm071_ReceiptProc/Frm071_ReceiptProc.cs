@@ -131,6 +131,7 @@ namespace MPPPS
             bool ret = cmn.Dba.GetMpQRCD(ref kd8430, qrcd);
             if (ret && kd8430.Rows.Count == 1)
             {
+                string odrno = kd8430.Rows[0]["ODRNO"].ToString();
                 string tkrnm = kd8430.Rows[0]["TKRNM"].ToString();
                 string hmcd = kd8430.Rows[0]["HMCD"].ToString();
                 string hmnm = kd8430.Rows[0]["HMNM"].ToString();
@@ -156,6 +157,9 @@ namespace MPPPS
 
                 // 明細処理
                 SearchQRCDDetail(qrcd);
+
+                // 入出庫確認が運用されているかデータベースにフラグを立てて確認
+                cmn.Dba.UpdateFrm071入出庫確認処理(odrno);
             }
             else
             {

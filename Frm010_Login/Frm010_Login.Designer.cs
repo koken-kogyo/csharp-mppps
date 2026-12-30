@@ -132,7 +132,7 @@ namespace MPPPS
             "KOKEN_3",
             "KOKEN_QA",
             "KOKEN_Y",
-            "KOKEN_5"});
+            "KOKEN_ST"});
             this.Cbx_Schema.Location = new System.Drawing.Point(472, 60);
             this.Cbx_Schema.Margin = new System.Windows.Forms.Padding(4);
             this.Cbx_Schema.Name = "Cbx_Schema";

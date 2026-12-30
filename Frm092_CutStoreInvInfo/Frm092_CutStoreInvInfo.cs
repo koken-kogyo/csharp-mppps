@@ -321,7 +321,21 @@ namespace MPPPS
             int deleteCount = 0;
             foreach (DataRow r in invInfoMPDt.Rows)
             {
-                if (r.RowState == DataRowState.Added) insertCount++;
+                if (r.RowState == DataRowState.Added)
+                {
+                    if (string.IsNullOrEmpty(r["MCGCD"].ToString()) ||
+                        string.IsNullOrEmpty(r["MCCD"].ToString()))
+                    {
+                        MessageBox.Show("設備コードが未入力です．", "エラー", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                        return;
+                    }
+                    if (string.IsNullOrEmpty(r["ZAIQTY"].ToString()))
+                    {
+                        MessageBox.Show("在庫数が未入力です．", "エラー", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                        return;
+                    }
+                    insertCount++;
+                }
                 if (r.RowState == DataRowState.Modified) modifyCount++;
                 if (r.RowState == DataRowState.Deleted) deleteCount++;
             }
@@ -418,5 +432,30 @@ namespace MPPPS
             txtHMCD.Text = Clipboard.GetText().Replace("\r\n", "");
         }
 
+        // 選択行の削除
+        private void btn_HMCDDelete_Click(object sender, EventArgs e)
+        {
+            if (Dgv_InvInfo.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("削除する行番号を選択してください．", "エラー"
+                    , MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+            if (MessageBox.Show("削除してよろしいですか？", "最終質問"
+                , MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Cancel)
+            {
+                return;
+            }
+            // 選択行の削除
+            foreach (DataGridViewRow r in Dgv_InvInfo.SelectedRows)
+            {
+                string hmcd = r.Cells[0].Value.ToString();
+                string mcgcd = r.Cells[1].Value.ToString();
+                string mccd = r.Cells[2].Value.ToString();
+                invInfoMPDt.Select($"HMCD='{hmcd}' and MCGCD='{mcgcd}' and MCCD='{mccd}'")[0].Delete();
+            }
+            if (!cmn.Dba.UpdateInventory(ref invInfoMPDt)) return;
+            invInfoMPDt.AcceptChanges();
+        }
     }
 }
